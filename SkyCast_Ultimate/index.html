@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1225">
+<title>SkyCast — Weather, reimagined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<main class="shell">
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">✦</span>skycast<span class="brand-period">.</span></a>
+  <div class="header-actions"><span class="live"><i></i> LIVE WEATHER</span><button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">☼</button></div>
+</header>
+
+<section class="hero">
+  <div><p class="eyebrow">YOUR WORLD, AT A GLANCE</p><h1>Feel the forecast.<br><em>Live the moment.</em></h1><p class="subhead">Beautifully detailed weather insights for wherever you are.</p></div>
+  <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="cloud">☁</div><b>✦</b><i>✧</i></div>
+</section>
+
+<form class="search" id="searchForm">
+  <span class="magnify">⌕</span><input id="cityInput" placeholder="Search city or destination..." autocomplete="off" required>
+  <button type="button" id="locateBtn" class="locate" title="Use my location">◎</button>
+  <button class="search-btn" id="searchBtn">Search <span>↗</span></button>
+</form>
+<div class="status" id="status" role="status">Loading weather for Nagpur…</div>
+
+<section class="main-grid">
+ <article class="panel current">
+  <div class="current-head"><div><p class="kicker">CURRENT CONDITIONS <span class="pulse"></span></p><h2 id="city">Nagpur</h2><p id="region" class="muted">India</p></div><div class="big-icon" id="currentIcon">☀️</div></div>
+  <div class="temp-line"><div class="big-temp" id="temp">--<sup>°C</sup></div><div class="condition"><strong id="condition">Loading…</strong><span id="feels">Feels like --°</span><small id="dayState">☀ Daytime</small></div></div>
+  <div class="range-line"><span>Today's high <b id="todayHigh">--°</b></span><span>Low <b id="todayLow">--°</b></span></div>
+  <div class="divider"></div>
+  <div class="stats">
+   <div class="stat"><span>💧</span><small>HUMIDITY</small><b id="humidity">--%</b></div>
+   <div class="stat"><span>💨</span><small>WIND</small><b id="wind">-- km/h</b></div>
+   <div class="stat"><span>🌡️</span><small>FEELS LIKE</small><b id="apparent">--°</b></div>
+   <div class="stat"><span>🧭</span><small>WIND DIRECTION</small><b id="windDir">--</b></div>
+  </div>
+ </article>
+ <article class="panel forecast">
+  <div class="section-head"><div><p class="kicker">PLAN AHEAD</p><h2>5-day forecast</h2></div><div class="unit-toggle"><button class="unit active" data-unit="c">°C</button><button class="unit" data-unit="f">°F</button></div></div>
+  <div id="daily" class="daily"><p class="muted">Forecast loading…</p></div>
+  <p class="footnote">✦ Forecast data updates from Open-Meteo.</p>
+ </article>
+</section>
+
+<section class="lower-grid">
+ <article class="panel">
+  <div class="section-head"><div><p class="kicker">THE NEXT 24 HOURS</p><h2>Hourly forecast</h2></div><span class="pill">HOURLY</span></div>
+  <div class="hourly" id="hourly"><p class="muted">Hourly forecast loading…</p></div>
+ </article>
+ <article class="panel">
+  <div class="section-head"><div><p class="kicker">AIR & ENVIRONMENT</p><h2>Air quality</h2></div><span class="air-badge" id="airBadge">Checking</span></div>
+  <div class="air-score"><strong id="aqi">--</strong><div><b id="airText">Air quality index</b><small id="airAdvice">Air quality information</small></div></div>
+  <div class="pollutants"><div><small>PM2.5</small><b id="pm25">--</b></div><div><small>PM10</small><b id="pm10">--</b></div><div><small>O₃</small><b id="ozone">--</b></div></div>
+ </article>
+</section>
+
+<section class="lower-grid">
+ <article class="panel">
+  <div class="section-head"><div><p class="kicker">SUN TRACKER</p><h2>Daylight details</h2></div><span class="sun-symbol">☼</span></div>
+  <div class="sun-times"><div><span>🌅</span><small>SUNRISE</small><b id="sunrise">--:--</b></div><div class="sun-arc"><div class="arc"></div><span>☀</span></div><div><span>🌇</span><small>SUNSET</small><b id="sunset">--:--</b></div></div>
+  <div class="uv-row"><span>UV index</span><b id="uv">--</b><span id="uvLevel" class="muted">--</span></div>
+  <div class="uv-track"><i id="uvBar"></i></div>
+ </article>
+ <article class="panel">
+  <div class="section-head"><div><p class="kicker">PERSONAL SHORTLIST</p><h2>Saved places</h2></div><button id="saveCity" class="save-btn">＋ Save city</button></div>
+  <div id="savedCities" class="chips"><span class="muted">Save places you want to check quickly.</span></div>
+  <div class="divider"></div>
+  <div class="section-head recent-head"><h3>Recent searches</h3><button id="clearRecent" class="text-btn">Clear</button></div>
+  <div id="recentCities" class="chips"><span class="muted">Your searches will appear here.</span></div>
+ </article>
+</section>
+
+<section class="tips panel">
+ <div class="tip-icon">✧</div><div><p class="kicker">SKYCAST WEATHER NOTE</p><h2 id="tipTitle">A little weather wisdom</h2><p id="tipText">Search for a city to receive a helpful weather note.</p></div>
+</section>
+
+<footer><span>Made for curious minds <b>✦</b></span><span>Weather & air data: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+</main>
+</body></html>
